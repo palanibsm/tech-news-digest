@@ -1,0 +1,88 @@
+<!--
+  Tech Digest email template.
+  All styles inline so Gmail renders them. Single-column, ~640px wide.
+  Replace:
+    {{RUN_DATE}}       — e.g. "April 15, 2026"
+    {{NEWS_ITEMS}}     — 7 news blocks (see news-item snippet below)
+    {{CEO_ITEMS}}      — 3 CEO post blocks (see ceo-item snippet below)
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tech Digest</title>
+</head>
+<body style="margin:0;padding:0;background:#f6f7f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1a1a1a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f7f9;padding:24px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.06);overflow:hidden;">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:28px 32px 16px 32px;border-bottom:1px solid #eef0f3;">
+              <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6b7280;">Tech Digest</div>
+              <div style="font-size:22px;font-weight:700;margin-top:4px;color:#111827;">{{RUN_DATE}}</div>
+              <div style="font-size:13px;color:#6b7280;margin-top:4px;">Top stories from TechCrunch, The Verge, Wired, plus fresh posts from the CEOs worth watching.</div>
+            </td>
+          </tr>
+
+          <!-- Top News section -->
+          <tr>
+            <td style="padding:24px 32px 8px 32px;">
+              <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#2563eb;font-weight:600;">Top News</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 16px 32px;">
+              {{NEWS_ITEMS}}
+            </td>
+          </tr>
+
+          <!-- CEO section -->
+          <tr>
+            <td style="padding:16px 32px 8px 32px;border-top:1px solid #eef0f3;">
+              <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#059669;font-weight:600;">From the CEOs</div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 32px 24px 32px;">
+              {{CEO_ITEMS}}
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:16px 32px 24px 32px;border-top:1px solid #eef0f3;font-size:12px;color:#6b7280;">
+              Generated automatically. Already-seen stories are filtered out against the Supabase history log.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+
+<!--
+  news-item snippet (repeat for each of the 7 news stories):
+
+  <div style="padding:14px 0;border-bottom:1px solid #f1f2f5;">
+    <a href="{{URL}}" style="font-size:16px;font-weight:600;color:#111827;text-decoration:none;line-height:1.35;">{{HEADLINE}}</a>
+    <div style="font-size:14px;color:#374151;margin-top:6px;line-height:1.5;">{{ONE_LINE_SUMMARY}}</div>
+    <div style="font-size:12px;color:#6b7280;margin-top:6px;">{{SOURCE}} · {{RELATIVE_TIME}}</div>
+  </div>
+
+  Drop the bottom border from the last item in the group (inline style: border-bottom:none;).
+-->
+
+<!--
+  ceo-item snippet (repeat for each of the 3 CEO posts):
+
+  <div style="padding:14px 0;border-bottom:1px solid #f1f2f5;">
+    <div style="font-size:13px;font-weight:600;color:#059669;">{{CEO_NAME}} · {{COMPANY}}</div>
+    <a href="{{URL}}" style="font-size:15px;font-weight:500;color:#111827;text-decoration:none;display:block;margin-top:4px;line-height:1.4;">{{POST_GIST}}</a>
+    <div style="font-size:12px;color:#6b7280;margin-top:6px;">{{PLATFORM}} · {{RELATIVE_TIME}}</div>
+  </div>
+-->
